@@ -1,6 +1,6 @@
 /**
  * ArmA-Modding-Tools
- * Copyright (C) 2023 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2023-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -200,6 +200,6 @@ export class PBOFileCatalog
                 return;
             await TimeUtil.Delay(1000);
         }
-        throw new Error("TODO: COULD NOT UNMOUNT");
+        throw new Error("FIXME: COULD NOT UNMOUNT");
     }
 }

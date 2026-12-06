@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Amir Czwink (amir130@hotmail.de)
+ * Copyright (c) 2023-2026 Amir Czwink (amir130@hotmail.de)
  *
  * This file is part of ArmA-Modding-Tools.
  *
@@ -29,7 +29,7 @@ const libBISMod::RapParseContext &RapPreprocessor::QueryCurrentContext() const
 		if(it.operator*().context.HasValue())
 			return *it.operator*().context;
 		if(it == this->sourceStack.begin())
-			NOT_IMPLEMENTED_ERROR; //TODO: implement me
+			NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 		--it;
 	}
 }

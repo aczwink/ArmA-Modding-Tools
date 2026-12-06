@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Amir Czwink (amir130@hotmail.de)
+ * Copyright (c) 2023-2026 Amir Czwink (amir130@hotmail.de)
  *
  * This file is part of ArmA-Modding-Tools.
  *
@@ -33,7 +33,7 @@ static void WriteCompressedInteger(uint32 value, OutputStream& outputStream)
 {
 	DataWriter dataWriter(false, outputStream);
 
-	ASSERT(value <= Signed<int16>::Max(), u8"TODO: can't write that high value. implement using loop?!")
+	ASSERT(value <= Signed<int16>::Max(), u8"FIXME: can't write that high value. implement using loop?!")
 
 	if(value < 0x80)
 	{

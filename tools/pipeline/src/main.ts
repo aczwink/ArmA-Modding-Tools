@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * ArmA-Modding-Tools
- * Copyright (C) 2023-2024 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2023-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -452,7 +452,7 @@ async function RunRepackArchiveJob(step: RepackArchiveStep, env: EnvironmentConf
                     sourceFilePath = path.join(env.vars[entry.sourceLocation], filePath);
                     break;
                 case "FileSystemPBO":
-                    throw new Error("TODO: implement me");
+                    throw new Error("FIXME: implement me");
                 case "FlatArchive":
                     sourceFilePath = await archiveFileProvider.ProvideFile(path.join(env.vars[entry.sourceLocation], entry.name), filePath);
                     break;

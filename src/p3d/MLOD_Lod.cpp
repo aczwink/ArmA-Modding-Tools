@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Amir Czwink (amir130@hotmail.de)
+ * Copyright (c) 2023-2026 Amir Czwink (amir130@hotmail.de)
  *
  * This file is part of ArmA-Modding-Tools.
  *
@@ -133,7 +133,7 @@ void MLOD_Lod::Read(InputStream &inputStream)
 	else if(String::CopyUtf8Bytes(header.signature, sizeof(header.signature)) == P3D_LODHEADER_P3DM_SIGNATURE)
 		this->isSP3X = false;
 	else
-		NOT_IMPLEMENTED_ERROR; //TODO: implement me
+		NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 
 	uint32 nVertices = dataReader.ReadUInt32();
 	uint32 nNormals = dataReader.ReadUInt32();

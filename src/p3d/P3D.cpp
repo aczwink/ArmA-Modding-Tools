@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Amir Czwink (amir130@hotmail.de)
+ * Copyright (c) 2023-2026 Amir Czwink (amir130@hotmail.de)
  *
  * This file is part of ArmA-Modding-Tools.
  *
@@ -106,7 +106,7 @@ UniquePointer<P3DData> P3DData::Convert(LodType targetLodType) const
 	}
 
 	if(targetLodType == LodType::ODOL7)
-		NOT_IMPLEMENTED_ERROR; //TODO: implement me
+		NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 	else
 		mapped->modelInfo = new MLODModelInfo;
 
@@ -155,7 +155,7 @@ UniquePointer<P3DLod> P3DData::ConvertLod(uint32 lodIndex, LodType targetType) c
 		break;
 	}
 
-	NOT_IMPLEMENTED_ERROR; //TODO: implement me
+	NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 	return UniquePointer<P3DLod>();
 }
 
@@ -192,7 +192,7 @@ StdXX::UniquePointer<P3DLod> P3DData::ConvertODOL7LodToMLOD(const P3DLod& source
 		destFace.type = static_cast<MLOD_FaceType>(srcFace.type);
 		for(uint8 j = 0; j < (uint8)destFace.type; j++)
 		{
-			//TODO: MLOD and ODOL have reversed vertex order (one is clockwise, the other one is counter-clock wise). Document the order for each. In addition, compared to mlod, odol starts with the second vertex
+			//FIXME: MLOD and ODOL have reversed vertex order (one is clockwise, the other one is counter-clock wise). Document the order for each. In addition, compared to mlod, odol starts with the second vertex
 			uint8 verticesPerFace = (uint8)destFace.type;
 			uint8 odol2MlodVertexTableIndex = ( ((verticesPerFace - 1_u8) - j) + (verticesPerFace - 2_u8) ) % verticesPerFace;
 

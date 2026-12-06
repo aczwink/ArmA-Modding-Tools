@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Amir Czwink (amir130@hotmail.de)
+ * Copyright (c) 2023-2026 Amir Czwink (amir130@hotmail.de)
  *
  * This file is part of ArmA-Modding-Tools.
  *
@@ -45,7 +45,7 @@ void WSSDemuxer::ReadHeader()
 			stream->codingParameters.codingFormat = &this->wssCompressedCodingFormat;
 			break;
 		default:
-			NOT_IMPLEMENTED_ERROR; //TODO: implement me
+			NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 			return;
 	}
 
@@ -70,7 +70,7 @@ void WSSDemuxer::ReadHeader()
 
 void WSSDemuxer::Seek(uint64 timestamp, const class TimeScale &timeScale)
 {
-	NOT_IMPLEMENTED_ERROR; //TODO: implement me
+	NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 }
 
 //Private methods

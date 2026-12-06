@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Amir Czwink (amir130@hotmail.de)
+ * Copyright (c) 2023-2026 Amir Czwink (amir130@hotmail.de)
  *
  * This file is part of ArmA-Modding-Tools.
  *
@@ -42,7 +42,7 @@ ImagePyramid::ImagePyramid(SeekableInputStream &inputStream)
 	this->ReadMipMaps(bufferedInputStream);
 
 	ASSERT_EQUALS(0, bufferedDataReader.ReadUInt16());
-	ASSERT(bufferedInputStream.IsAtEnd(), u8"TODO: do this correctly");
+	ASSERT(bufferedInputStream.IsAtEnd(), u8"FIXME: do this correctly");
 }
 
 //Public methods
@@ -57,7 +57,7 @@ CodingFormatId ImagePyramid::QueryCodingFormatId() const
 			return CodingFormatId::S3TC_DXT1;
 	}
 
-	NOT_IMPLEMENTED_ERROR; //TODO: implement me
+	NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 }
 
 StdXX::Optional<StdXX::Multimedia::PixelFormat> ImagePyramid::QueryPixelFormat() const
@@ -125,7 +125,7 @@ uint32 ImagePyramid::ComputeImageByteSize(uint16 width, uint16 height) const
 		case PAACodecType::S3TC_DXT1:
 			return (width * height) / 2_u32;
 	}
-	NOT_IMPLEMENTED_ERROR; //TODO: implement me
+	NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 }
 
 void ImagePyramid::ReadMipMaps(InputStream &inputStream)
@@ -198,7 +198,7 @@ void ImagePyramid::ReadTags(SeekableInputStream &inputStream)
 				dataReader.Skip(dataLength);
 				break;
 			default:
-				NOT_IMPLEMENTED_ERROR; //TODO: implement me
+				NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 		}
 	}
 }

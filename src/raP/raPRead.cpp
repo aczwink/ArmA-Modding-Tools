@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Amir Czwink (amir130@hotmail.de)
+ * Copyright (c) 2023-2026 Amir Czwink (amir130@hotmail.de)
  *
  * This file is part of ArmA-Modding-Tools.
  *
@@ -121,7 +121,7 @@ static uint32 ReadCompressedInteger(FileInputStream &file)
 	if(value & 0x80)
 	{
 		uint8 extra = dataReader.ReadByte();
-		ASSERT((extra & 0x80) == 0, u8"TODO: implement long compressed integers")
+		ASSERT((extra & 0x80) == 0, u8"FIXME: implement long compressed integers")
 		value += (extra - 1) * 0x80;
 	}
 
@@ -158,7 +158,7 @@ static UniquePointer<RapNode> ReadNextPacket(BinaryTreeMap<uint32, String> &stri
 		case RAP_PACKETTYPE_ARRAY:
 			return ReadArray(stringList, file);
 		default:
-			NOT_IMPLEMENTED_ERROR; //TODO: implement me
+			NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 	}
 
 	return nullptr;
@@ -218,12 +218,12 @@ UniquePointer<RapTree> libBISMod::ReadRapTreeFromFile(const Path& path)
 	file.ReadBytes(&signature, RAP_HEADER_SIGNATURELENGTH);
 	if(String::CopyUtf8Bytes(reinterpret_cast<const uint8 *>(signature), RAP_HEADER_SIGNATURELENGTH) != String::CopyUtf8Bytes(reinterpret_cast<const uint8 *>(RAP_HEADER_SIGNATURE), RAP_HEADER_SIGNATURELENGTH))
 	{
-		NOT_IMPLEMENTED_ERROR; //TODO: implement me
+		NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 	}
 	file.ReadBytes(&version, RAP_HEADER_VERSIONLENGTH);
 	if(String::CopyUtf8Bytes(reinterpret_cast<const uint8 *>(version), RAP_HEADER_VERSIONLENGTH) != String::CopyUtf8Bytes(reinterpret_cast<const uint8 *>(RAP_HEADER_VERSION), RAP_HEADER_VERSIONLENGTH))
 	{
-		NOT_IMPLEMENTED_ERROR; //TODO: implement me
+		NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 	}
 
 	BinaryTreeMap<uint32, String> dictionary;
@@ -243,7 +243,7 @@ UniquePointer<RapTree> libBISMod::ReadRapTreeFromFile(const Path& path)
 
 	if(file.QueryRemainingBytes())
 	{
-		NOT_IMPLEMENTED_ERROR; //TODO: implement me
+		NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 	}
 
 	return tree;

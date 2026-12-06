@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Amir Czwink (amir130@hotmail.de)
+ * Copyright (c) 2023-2026 Amir Czwink (amir130@hotmail.de)
  *
  * This file is part of ArmA-Modding-Tools.
  *
@@ -98,7 +98,7 @@ RapToken RapLexer::ParseNumber()
 				this->tokenValue += this->ConsumeNextChar();
 		}
 		else
-			NOT_IMPLEMENTED_ERROR; //TODO: implement me
+			NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 	}
 
 	//exponent part
@@ -170,7 +170,7 @@ RapToken RapLexer::ReadNextSymbol()
 			return TOKEN_LINEBREAK;
 		case u8'[':
 			if(this->ConsumeNextChar() != u8']')
-			NOT_IMPLEMENTED_ERROR; //TODO: implement me
+			NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 			return TOKEN_ARRAY_MARKER;
 		case u8'=':
 			return TOKEN_ASSIGNMENT;

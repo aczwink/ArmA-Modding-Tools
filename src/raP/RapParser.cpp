@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Amir Czwink (amir130@hotmail.de)
+ * Copyright (c) 2023-2026 Amir Czwink (amir130@hotmail.de)
  *
  * This file is part of ArmA-Modding-Tools.
  *
@@ -80,9 +80,9 @@ RapArrayValue RapParser::ParseArrayValue()
 	}
 	else if(this->PeekNextToken() == TOKEN_BRACEOPEN)
 	{
-		//TODO: fix this
-		String TODO;
-		auto literalNode = this->ParseArrayLiteral(TODO);
+		//FIXME: fix this
+		String FIXME;
+		auto literalNode = this->ParseArrayLiteral(FIXME);
 
 		value.SetValue(Move(literalNode->ArrayValue()));
 	}
@@ -128,7 +128,7 @@ UniquePointer<RapNode> RapParser::ParseClass()
 		}
 		else
 		{
-			NOT_IMPLEMENTED_ERROR; //TODO: implement me
+			NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 		}
 	}
 
@@ -200,7 +200,7 @@ UniquePointer<RapNode> RapParser::ParseNextTopLevel()
 		this->ParseEnum();
 	else
 	{
-		NOT_IMPLEMENTED_ERROR; //TODO: implement me
+		NOT_IMPLEMENTED_ERROR; //FIXME: implement me
 	}
 
 	return nullptr;
